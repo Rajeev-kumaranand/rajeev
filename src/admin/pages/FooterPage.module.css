@@ -1,0 +1,393 @@
+/* FooterPage — page-specific styles (dark neon theme) */
+
+.page {
+  max-width: 900px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin: 0 0 0.35rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #9090a8;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Tab navigation ──────────────────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #2a2a4a;
+  padding-bottom: 0;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #9090a8;
+  font-size: 0.88rem;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  border-radius: 4px 4px 0 0;
+}
+
+.tab:hover {
+  color: #c4c4d4;
+  background: rgba(167, 139, 250, 0.06);
+}
+
+.tabActive {
+  color: #a78bfa;
+  border-bottom-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.08);
+}
+
+/* ── Section panel ───────────────────────────────────────────────────────── */
+
+.sectionPanel {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #a78bfa;
+  margin: 0 0 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Form ────────────────────────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.fieldRow {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #c4c4d4;
+  letter-spacing: 0.02em;
+}
+
+.input {
+  background: #12122a;
+  border: 1px solid #3a3a5a;
+  border-radius: 5px;
+  color: #e0e0e0;
+  font-size: 0.88rem;
+  font-family: inherit;
+  padding: 0.45rem 0.7rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.18);
+}
+
+/* ── Checkbox ────────────────────────────────────────────────────────────── */
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #c4c4d4;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #a78bfa;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Form actions ────────────────────────────────────────────────────────── */
+
+.formActions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding-top: 0.75rem;
+  border-top: 1px solid #2a2a4a;
+  margin-top: 0.25rem;
+}
+
+.saveBtn {
+  background: #a78bfa;
+  border: none;
+  border-radius: 5px;
+  color: #0d0d1a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 0.5rem 1.4rem;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background: #c4b5fd;
+}
+
+.saveBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── List section header (title + add button) ────────────────────────────── */
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.addRowBtn {
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 5px;
+  color: #a78bfa;
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.addRowBtn:hover {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: #a78bfa;
+  color: #c4b5fd;
+}
+
+/* ── Empty hint ──────────────────────────────────────────────────────────── */
+
+.emptyHint {
+  font-size: 0.82rem;
+  color: #5a5a7a;
+  font-style: italic;
+  margin: 0.5rem 0;
+}
+
+/* ── List entries container ──────────────────────────────────────────────── */
+
+.listEntries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Generic list entry (social / legal) ─────────────────────────────────── */
+
+.listEntry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #14142a;
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+}
+
+.entryFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Remove button (✕) ───────────────────────────────────────────────────── */
+
+.removeBtn {
+  background: transparent;
+  border: 1px solid #4a2a2a;
+  border-radius: 4px;
+  color: #f87171;
+  font-size: 0.78rem;
+  font-family: inherit;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 1.4rem; /* align with first input */
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1;
+}
+
+.removeBtn:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #f87171;
+}
+
+/* ── Nav group card ──────────────────────────────────────────────────────── */
+
+.navGroup {
+  background: #14142a;
+  border: 1px solid #2a2a4a;
+  border-radius: 7px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.navGroupHeader {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.navGroupHeader .field {
+  flex: 1;
+  min-width: 160px;
+}
+
+.removeGroupBtn {
+  background: transparent;
+  border: 1px solid #4a2a2a;
+  border-radius: 4px;
+  color: #f87171;
+  font-size: 0.8rem;
+  font-family: inherit;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.removeGroupBtn:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #f87171;
+}
+
+/* ── Nav links sub-section ───────────────────────────────────────────────── */
+
+.navLinks {
+  border-top: 1px solid #2a2a4a;
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.navLinksHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.navLinksLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6a6a88;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.addLinkBtn {
+  background: transparent;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  color: #9090a8;
+  font-size: 0.78rem;
+  font-family: inherit;
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.addLinkBtn:hover {
+  border-color: #a78bfa;
+  color: #a78bfa;
+}
+
+/* ── Nav link entry ──────────────────────────────────────────────────────── */
+
+.navLinkEntry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 5px;
+  padding: 0.7rem 0.85rem;
+}
+
+.navLinkFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+  align-items: end;
+}
+
+@media (max-width: 640px) {
+  .navLinkFields {
+    grid-template-columns: 1fr;
+  }
+
+  .entryFields {
+    grid-template-columns: 1fr;
+  }
+}

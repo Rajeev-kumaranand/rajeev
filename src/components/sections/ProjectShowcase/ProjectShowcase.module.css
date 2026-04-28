@@ -1,0 +1,164 @@
+/* ============================================================
+   ProjectShowcase — alternating two-column case-study block
+   ============================================================ */
+
+.showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: center;
+  padding: var(--space-16) var(--space-8);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* ── Content side ── */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  order: 1; /* default: content left */
+}
+
+/* When index is odd, push content to the right */
+.contentRight {
+  order: 2;
+}
+
+/* ── Media side ── */
+.media {
+  order: 2; /* default: media right */
+}
+
+/* When index is odd, pull media to the left */
+.mediaLeft {
+  order: 1;
+}
+
+/* ── Project number ── */
+.projectNumber {
+  font-family: var(--font-mono);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-extrabold);
+  color: var(--color-border);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+/* ── Title ── */
+.title {
+  font-family: var(--font-primary);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  line-height: 1.15;
+}
+
+/* ── Subheading ── */
+.subheading {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  color: var(--color-text-accent);
+  line-height: 1.4;
+}
+
+/* ── Description ── */
+.description {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ── Tech stack ── */
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ── Contribution type badge ── */
+.contributionBadge {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-glow);
+  color: var(--color-neon-purple);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+/* ── View Details button ── */
+.viewDetailsBtn {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  background: var(--gradient-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--transition-base);
+  margin-top: var(--space-2);
+}
+
+.viewDetailsBtn:hover {
+  opacity: 0.9;
+}
+
+.viewDetailsBtn:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 3px;
+}
+
+/* ── Responsive: single column on mobile ── */
+@media (max-width: 768px) {
+  .showcase {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding: var(--space-12) var(--space-4);
+  }
+
+  /* On mobile, content always comes first regardless of index */
+  .content,
+  .contentRight {
+    order: 1;
+  }
+
+  .media,
+  .mediaLeft {
+    order: 2;
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+  }
+
+  .projectNumber {
+    font-size: var(--text-4xl);
+  }
+}
+
+/* ── Tablet ── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .showcase {
+    gap: var(--space-8);
+    padding: var(--space-12) var(--space-6);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+  }
+}

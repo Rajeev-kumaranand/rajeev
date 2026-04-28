@@ -1,0 +1,55 @@
+[
+  {
+    "id": "marine-website",
+    "title": "Marine Equipment Website & Admin Dashboard",
+    "description": "Dynamic website with a custom admin panel for managing products, testimonials, leads, quotations, and subscribers.",
+    "tech": ["React.js", "Node.js", "Express.js", "MySQL"],
+    "features": [
+      "Admin dashboard with CRUD operations",
+      "Product management with images/videos",
+      "Lead and quotation management",
+      "Email subscriber system"
+    ],
+    "live": "https://aashumarine.com",
+    "github": "",
+    "image": "/assets/images/project1.png",
+    "video": "/assets/videos/project1.mp4",
+    "featured": true
+  },
+
+  {
+    "id": "social-media-app",
+    "title": "Social Media Platform",
+    "description": "Full-stack social media platform with authentication, posts, likes, profiles, and search functionality.",
+    "tech": ["React", "Redux Toolkit", "Node.js", "Express.js", "MongoDB"],
+    "features": [
+      "User authentication",
+      "Post creation with images",
+      "Like system",
+      "User profiles",
+      "Search functionality"
+    ],
+    "live": "https://frontend-social-media-app-eight.vercel.app",
+    "github": "",
+    "image": "/assets/images/project2.png",
+    "video": "/assets/videos/project2.mp4",
+    "featured": true
+  },
+
+  {
+    "id": "billing-software",
+    "title": "IndiaBills Billing Software Website",
+    "description": "Dynamic billing software website integrated with backend APIs and database-driven content.",
+    "tech": ["Node.js", "Express.js", "MySQL"],
+    "features": [
+      "API integration",
+      "Dynamic content rendering",
+      "Backend-driven architecture"
+    ],
+    "live": "",
+    "github": "",
+    "image": "/assets/images/project3.png",
+    "video": "/assets/videos/project3.mp4",
+    "featured": false
+  }
+]

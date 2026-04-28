@@ -1,0 +1,29 @@
+/* Shared styles for stub admin module pages */
+
+.page {
+  max-width: 800px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin: 0 0 0.5rem;
+}
+
+.desc {
+  font-size: 0.9rem;
+  color: #9090a8;
+  margin: 0 0 2rem;
+  line-height: 1.6;
+}
+
+.placeholder {
+  background: #1a1a2e;
+  border: 1px dashed #3a3a5a;
+  border-radius: 8px;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #5a5a7a;
+  font-size: 0.9rem;
+}

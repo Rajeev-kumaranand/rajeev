@@ -1,0 +1,109 @@
+/* ─────────────────────────────────────────────────────────────
+   Footer — outer shell
+   ───────────────────────────────────────────────────────────── */
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-glow);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Content wrapper — sits above canvas
+   ───────────────────────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-8);
+  border: 1px solid var(--color-border);
+
+  /* Desktop grid — 2 columns */
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  grid-template-rows: auto auto auto;
+  gap: var(--space-12) var(--space-8);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Grid area assignments — desktop (≥1024px)
+   ───────────────────────────────────────────────────────────── */
+.ctaArea {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.navArea {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+}
+
+.sigArea {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.socialArea {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.legalArea {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Tablet — 768px–1023px
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .content {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: var(--space-10);
+  }
+
+  .ctaArea  { grid-column: 1; grid-row: 1; }
+  .navArea  { grid-column: 1; grid-row: 2; grid-template-columns: repeat(3, 1fr); }
+  .sigArea  { grid-column: 1; grid-row: 3; }
+  .socialArea {
+    grid-column: 1;
+    grid-row: 4;
+    justify-content: flex-start;
+  }
+  .legalArea { grid-column: 1; grid-row: 5; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mobile — <768px
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .content {
+    padding: var(--space-12) var(--space-5);
+    gap: var(--space-8);
+  }
+
+  .navArea {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Small mobile — <480px
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 479px) {
+  .content {
+    padding: var(--space-10) var(--space-4);
+  }
+
+  .navArea {
+    grid-template-columns: 1fr 1fr;
+  }
+}

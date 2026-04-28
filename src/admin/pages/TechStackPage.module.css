@@ -1,0 +1,503 @@
+/* TechStackPage — page-specific styles (dark neon theme) */
+
+.page {
+  max-width: 1100px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin: 0 0 0.35rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #9090a8;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Add Group button ────────────────────────────────────────────────────── */
+
+.addBtn {
+  background: #a78bfa;
+  border: none;
+  border-radius: 5px;
+  color: #0d0d1a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 0.55rem 1.25rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.addBtn:hover {
+  background: #c4b5fd;
+}
+
+/* ── Layout (list + panel side-by-side) ──────────────────────────────────── */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  transition: grid-template-columns 0.25s ease;
+}
+
+.layoutWithPanel {
+  grid-template-columns: 1fr 380px;
+}
+
+@media (max-width: 860px) {
+  .layoutWithPanel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── List area ───────────────────────────────────────────────────────────── */
+
+.listArea {
+  min-width: 0;
+}
+
+/* ── Accordion group list ────────────────────────────────────────────────── */
+
+.groupList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.groupItem {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.groupItem:hover {
+  border-color: #4a4a6a;
+}
+
+/* ── Group header row ────────────────────────────────────────────────────── */
+
+.groupRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.groupToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.chevron {
+  font-size: 0.65rem;
+  color: #6a6a88;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+.groupCategory {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemCount {
+  font-size: 0.75rem;
+  color: #6a6a88;
+  background: #12122a;
+  border: 1px solid #2a2a4a;
+  border-radius: 3px;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Group action buttons ────────────────────────────────────────────────── */
+
+.groupActions {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.editBtn,
+.deleteBtn,
+.addItemBtn {
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.editBtn {
+  background: #2a2a4a;
+  border: 1px solid #4a4a6a;
+  color: #c4c4d4;
+}
+
+.editBtn:hover {
+  background: #3a3a5a;
+  border-color: #a78bfa;
+  color: #e0e0e0;
+}
+
+.addItemBtn {
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #a78bfa;
+}
+
+.addItemBtn:hover {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: #a78bfa;
+  color: #c4b5fd;
+}
+
+.deleteBtn {
+  background: transparent;
+  border: 1px solid #4a2a2a;
+  color: #f87171;
+}
+
+.deleteBtn:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #f87171;
+}
+
+/* ── Expanded items container ────────────────────────────────────────────── */
+
+.itemsContainer {
+  border-top: 1px solid #2a2a4a;
+  padding: 0.6rem 1rem 0.75rem 2.5rem;
+  background: #14142a;
+}
+
+.noItems {
+  font-size: 0.82rem;
+  color: #5a5a7a;
+  margin: 0.4rem 0;
+  font-style: italic;
+}
+
+/* ── Item list ───────────────────────────────────────────────────────────── */
+
+.itemList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.techItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 5px;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  transition: border-color 0.15s;
+}
+
+.techItem:hover {
+  border-color: #3a3a5a;
+}
+
+.techItemInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.techItemIcon {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  color: #a78bfa;
+}
+
+.techItemLabel {
+  font-size: 0.88rem;
+  color: #c4c4d4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.techItemOrder {
+  font-size: 0.72rem;
+  color: #5a5a7a;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+
+.techItemActions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* ── Slide-in panel ──────────────────────────────────────────────────────── */
+
+.panel {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.panelTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #a78bfa;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: #6a6a88;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  transition: color 0.15s, background 0.15s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  color: #e0e0e0;
+  background: #2a2a4a;
+}
+
+/* ── Form ────────────────────────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #c4c4d4;
+  letter-spacing: 0.02em;
+}
+
+.required {
+  color: #f87171;
+  margin-left: 2px;
+}
+
+.optional {
+  color: #6a6a88;
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+.input {
+  background: #12122a;
+  border: 1px solid #3a3a5a;
+  border-radius: 5px;
+  color: #e0e0e0;
+  font-size: 0.88rem;
+  font-family: inherit;
+  padding: 0.45rem 0.7rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.18);
+}
+
+.inputError {
+  border-color: #ef4444;
+}
+
+.inputError:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
+}
+
+.errorMsg {
+  font-size: 0.78rem;
+  color: #f87171;
+}
+
+.fieldHint {
+  font-size: 0.75rem;
+  color: #6a6a88;
+  line-height: 1.4;
+}
+
+/* ── Form actions ────────────────────────────────────────────────────────── */
+
+.formActions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid #2a2a4a;
+  margin-top: 0.25rem;
+}
+
+.cancelBtn {
+  background: #2a2a4a;
+  border: 1px solid #4a4a6a;
+  border-radius: 5px;
+  color: #c4c4d4;
+  font-size: 0.88rem;
+  font-family: inherit;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cancelBtn:hover:not(:disabled) {
+  background: #3a3a5a;
+  border-color: #6a6a8a;
+}
+
+.cancelBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.saveBtn {
+  background: #a78bfa;
+  border: none;
+  border-radius: 5px;
+  color: #0d0d1a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 0.45rem 1.25rem;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background: #c4b5fd;
+}
+
+.saveBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── File picker ─────────────────────────────────────────────────────────── */
+
+.filePickerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.filePickerLabel {
+  display: inline-block;
+  background: #2a2a4a;
+  border: 1px solid #4a4a6a;
+  border-radius: 4px;
+  color: #c4c4d4;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.filePickerLabel:hover {
+  background: #3a3a5a;
+  border-color: #a78bfa;
+  color: #e0e0e0;
+}
+
+.fileInput {
+  display: none;
+}

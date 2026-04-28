@@ -1,0 +1,133 @@
+/* ============================================================
+   InnerPageHero — InnerPageHero.module.css
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--space-24) var(--space-8) var(--space-16);
+}
+
+/* Large faded typographic background layer */
+.backgroundWord {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-primary);
+  font-size: var(--text-7xl);
+  font-weight: var(--font-extrabold);
+  color: var(--color-text-primary);
+  opacity: 0.03;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0.1em;
+  z-index: 0;
+  /* Scale up further for a dramatic typographic effect */
+  font-size: clamp(6rem, 20vw, 16rem);
+}
+
+/* Content layer sits above the background word */
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Primary heading */
+.title {
+  font-family: var(--font-primary);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-extrabold);
+  line-height: 1.15;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Highlighted word within the title — gradient text */
+.highlight {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: var(--font-regular);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* CTA button — mirrors Hero.module.css .cta */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  background: var(--gradient-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--glow-purple);
+  transition: opacity var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  margin-top: var(--space-2);
+}
+
+.cta:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: var(--glow-purple), var(--shadow-lg);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 3px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 30vh;
+    padding: var(--space-16) var(--space-4) var(--space-12);
+  }
+
+  .title {
+    /* One scale step down: 5xl → 4xl (mirrors Hero.module.css breakpoint) */
+    font-size: var(--text-4xl);
+  }
+
+  .subtitle {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: var(--text-3xl);
+  }
+
+  .subtitle {
+    font-size: var(--text-base);
+  }
+}

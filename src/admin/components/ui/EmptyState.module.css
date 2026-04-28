@@ -1,0 +1,11 @@
+/* EmptyState — matches the .placeholder style in AdminPage.module.css */
+
+.emptyState {
+  background: #1a1a2e;
+  border: 1px dashed #3a3a5a;
+  border-radius: 8px;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #5a5a7a;
+  font-size: 0.9rem;
+}

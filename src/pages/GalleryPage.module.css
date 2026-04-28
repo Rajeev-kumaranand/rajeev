@@ -1,0 +1,126 @@
+/* ============================================================
+   GalleryPage — page-level layout for the Gallery page
+   ============================================================ */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+/* ── Gallery section wrapper ── */
+.grid {
+  padding: var(--space-12, 3rem) var(--space-8, 2rem) var(--space-24, 6rem);
+  max-width: var(--container-max, 1280px);
+  margin: 0 auto;
+}
+
+/* ── Responsive CSS grid ── */
+.gridInner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6, 1.5rem);
+}
+
+@media (max-width: 1024px) {
+  .gridInner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .gridInner {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    padding: var(--space-8, 2rem) var(--space-4, 1rem) var(--space-16, 4rem);
+  }
+}
+
+/* ── Gallery item (figure) ── */
+.item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary, #1a1a2e);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Media (img / video) ── */
+.media {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--color-bg-secondary, #1a1a2e);
+}
+
+/* ── Caption ── */
+.caption {
+  padding: 0.6rem 0.75rem;
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  line-height: 1.4;
+}
+
+/* ── Broken image placeholder ── */
+.placeholder {
+  width: 100%;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-bg-secondary, #1a1a2e);
+  color: var(--color-text-muted, rgba(255, 255, 255, 0.3));
+}
+
+.placeholderIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  opacity: 0.5;
+}
+
+.placeholderText {
+  font-size: var(--font-size-sm, 0.875rem);
+  opacity: 0.6;
+}
+
+/* ── Loading state ── */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  font-size: var(--font-size-lg, 1.125rem);
+}
+
+/* ── Error state ── */
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-error, #f87171);
+  font-size: var(--font-size-lg, 1.125rem);
+}
+
+/* ── Empty state ── */
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  font-size: var(--font-size-lg, 1.125rem);
+}

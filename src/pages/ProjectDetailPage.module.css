@@ -1,0 +1,197 @@
+/* ============================================================
+   ProjectDetailPage — layout for the /work/:slug detail page
+   ============================================================ */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+/* ── Centred container ── */
+.container {
+  max-width: var(--container-max, 1280px);
+  margin: 0 auto;
+  padding: var(--space-12, 3rem) var(--space-8, 2rem) var(--space-24, 6rem);
+}
+
+/* ── Back link ── */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+  font-family: var(--font-body);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--font-medium);
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  text-decoration: none;
+  margin-bottom: var(--space-10, 2.5rem);
+  transition: color var(--transition-base, 0.2s ease);
+  margin-top: 25px;
+}
+
+.backLink:hover {
+  color: var(--color-text-primary, #fff);
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Two-column detail layout ── */
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12, 3rem);
+  align-items: start;
+}
+
+/* ── Content column ── */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+}
+
+/* ── Title ── */
+.title {
+  font-family: var(--font-primary);
+  font-size: var(--text-4xl, 2.25rem);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary, #fff);
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ── Subheading ── */
+.subheading {
+  font-family: var(--font-body);
+  font-size: var(--text-lg, 1.125rem);
+  font-weight: var(--font-medium);
+  color: var(--color-text-accent, rgba(255, 255, 255, 0.85));
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ── Contribution type badge ── */
+.contributionBadge {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid var(--color-border-glow, rgba(139, 92, 246, 0.4));
+  color: var(--color-neon-purple, #a78bfa);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+/* ── Description ── */
+.description {
+  font-family: var(--font-body);
+  font-size: var(--text-base, 1rem);
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Long description ── */
+.longDescription {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+}
+
+.sectionHeading {
+  font-family: var(--font-primary);
+  font-size: var(--text-lg, 1.125rem);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary, #fff);
+  margin: 0;
+}
+
+.longDescriptionText {
+  font-family: var(--font-body);
+  font-size: var(--text-base, 1rem);
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* ── Tech stack ── */
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+}
+
+/* ── Media column ── */
+.media {
+  position: sticky;
+  top: var(--space-8, 2rem);
+}
+
+/* ── Status wrapper (loading / not-found / error) ── */
+.statusWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: var(--space-4, 1rem);
+  text-align: center;
+  padding: var(--space-8, 2rem);
+}
+
+/* ── Loading text ── */
+.loading {
+  font-family: var(--font-body);
+  font-size: var(--text-lg, 1.125rem);
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+}
+
+/* ── Status title (not-found / error) ── */
+.statusTitle {
+  font-family: var(--font-primary);
+  font-size: var(--text-3xl, 1.875rem);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary, #fff);
+  margin: 0;
+}
+
+/* ── Status message ── */
+.statusMessage {
+  font-family: var(--font-body);
+  font-size: var(--text-base, 1rem);
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  max-width: 40ch;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Responsive: single column on tablet and below ── */
+@media (max-width: 1024px) {
+  .detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-8, 2rem);
+  }
+
+  .media {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: var(--space-8, 2rem) var(--space-4, 1rem) var(--space-16, 4rem);
+  }
+
+  .title {
+    font-size: var(--text-3xl, 1.875rem);
+  }
+}

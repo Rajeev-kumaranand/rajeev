@@ -1,0 +1,164 @@
+/* ContactPage — page-specific styles (dark neon theme) */
+
+.page {
+  max-width: 900px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin: 0 0 0.35rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #9090a8;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Message list ────────────────────────────────────────────────────────── */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.listItem {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 0.15s;
+}
+
+.listItem:hover {
+  border-color: #4a4a6a;
+}
+
+/* ── Meta row (name, email, subject, date) ───────────────────────────────── */
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.itemName {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  white-space: nowrap;
+}
+
+.itemEmail {
+  font-size: 0.85rem;
+  color: #a78bfa;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+  transition: color 0.15s;
+}
+
+.itemEmail:hover {
+  color: #c4b5fd;
+  text-decoration: underline;
+}
+
+.itemSubject {
+  font-size: 0.85rem;
+  color: #c4c4d4;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.itemDate {
+  font-size: 0.75rem;
+  color: #6a6a88;
+  font-family: monospace;
+  background: #12122a;
+  border: 1px solid #2a2a4a;
+  border-radius: 3px;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* ── Message body ────────────────────────────────────────────────────────── */
+
+.itemBody {
+  font-size: 0.88rem;
+  color: #9090a8;
+  line-height: 1.6;
+}
+
+.messageText {
+  word-break: break-word;
+}
+
+.expandBtn {
+  background: transparent;
+  border: none;
+  color: #a78bfa;
+  font-size: 0.82rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0 0 0 0.4rem;
+  text-decoration: underline;
+  transition: color 0.15s;
+}
+
+.expandBtn:hover {
+  color: #c4b5fd;
+}
+
+/* ── Item actions ────────────────────────────────────────────────────────── */
+
+.itemActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.deleteBtn {
+  background: transparent;
+  border: 1px solid #4a2a2a;
+  border-radius: 4px;
+  color: #f87171;
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.deleteBtn:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #f87171;
+}

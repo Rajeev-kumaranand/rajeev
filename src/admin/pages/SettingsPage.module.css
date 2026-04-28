@@ -1,0 +1,174 @@
+/* SettingsPage — page-specific styles (dark neon theme) */
+
+.page {
+  max-width: 600px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin: 0 0 0.35rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #9090a8;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Form ────────────────────────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+
+.section {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #a78bfa;
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Field layout ────────────────────────────────────────────────────────── */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* ── Labels ──────────────────────────────────────────────────────────────── */
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #c4c4d4;
+  letter-spacing: 0.02em;
+}
+
+.required {
+  color: #f87171;
+  margin-left: 2px;
+}
+
+.optional {
+  color: #6a6a88;
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+
+.input {
+  background: #12122a;
+  border: 1px solid #3a3a5a;
+  border-radius: 5px;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  font-family: inherit;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.18);
+}
+
+.readOnly {
+  background: #0e0e22;
+  color: #7070a0;
+  cursor: default;
+  border-color: #2a2a4a;
+}
+
+.readOnly:focus {
+  border-color: #2a2a4a;
+  box-shadow: none;
+}
+
+.inputError {
+  border-color: #ef4444;
+}
+
+.inputError:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
+}
+
+/* ── Inline validation errors ────────────────────────────────────────────── */
+
+.errorMsg {
+  font-size: 0.8rem;
+  color: #f87171;
+  margin-top: 0.1rem;
+}
+
+/* ── Field hints ─────────────────────────────────────────────────────────── */
+
+.fieldHint {
+  font-size: 0.78rem;
+  color: #6a6a88;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Actions bar ─────────────────────────────────────────────────────────── */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.saveBtn {
+  background: #a78bfa;
+  border: none;
+  border-radius: 5px;
+  color: #0d0d1a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 0.55rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background: #c4b5fd;
+}
+
+.saveBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

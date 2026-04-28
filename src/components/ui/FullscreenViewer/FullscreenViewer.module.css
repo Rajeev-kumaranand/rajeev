@@ -1,0 +1,185 @@
+/* ============================================================
+   FullscreenViewer — FullscreenViewer.module.css
+   All values use :root CSS custom properties only.
+   ============================================================ */
+
+/* ── Backdrop ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(5, 5, 16, 0.88); /* --color-bg-primary at high opacity */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ── Modal panel ── */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  outline: none;
+}
+
+/* ── Media container ── */
+.mediaContainer {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Image ── */
+.image {
+  display: block;
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+}
+
+/* ── Video ── */
+.video {
+  display: block;
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-primary);
+}
+
+/* ── Close button ── */
+.closeBtn {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: 1102;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.closeBtn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-glow);
+}
+
+.closeBtn:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 2px;
+}
+
+/* ── Navigation buttons (shared) ── */
+.navBtn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1102;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.navBtn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-glow);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 2px;
+}
+
+.navBtnLeft {
+  left: var(--space-6);
+}
+
+.navBtnRight {
+  right: var(--space-6);
+}
+
+/* ── Index counter ── */
+.counter {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1102;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-4);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .navBtnLeft {
+    left: var(--space-3);
+  }
+
+  .navBtnRight {
+    right: var(--space-3);
+  }
+
+  .closeBtn {
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+
+  .navBtn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .image,
+  .video {
+    max-width: 95vw;
+    max-height: 80vh;
+  }
+
+  .mediaContainer {
+    max-width: 95vw;
+    max-height: 80vh;
+  }
+}
