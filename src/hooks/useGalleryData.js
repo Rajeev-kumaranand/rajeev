@@ -11,12 +11,11 @@ const galleryFallback = [];
  */
 function useGalleryData() {
   const [data, setData]       = useState(galleryFallback);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getGallery()
       .then(result => {

@@ -9,12 +9,11 @@ import profileFallback from '../data/profile.json';
  */
 function useProfileData() {
   const [data, setData]       = useState(profileFallback);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getProfile()
       .then(result => {

@@ -12,12 +12,11 @@ const experienceFallback = profileFallback.experience || [];
  */
 function useExperienceData() {
   const [data, setData]       = useState(experienceFallback);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getExperience()
       .then(result => {

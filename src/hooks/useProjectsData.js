@@ -9,12 +9,11 @@ import projectsFallback from '../data/projects.json';
  */
 function useProjectsData() {
   const [data, setData]       = useState(projectsFallback);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getProjects()
       .then(result => {

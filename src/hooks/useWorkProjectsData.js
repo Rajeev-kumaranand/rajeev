@@ -29,12 +29,11 @@ const normalisedFallback = workProjectsFallback.map(normalise);
  */
 function useWorkProjectsData() {
   const [data, setData]       = useState(normalisedFallback);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getWorkProjects()
       .then(result => {

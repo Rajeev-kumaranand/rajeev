@@ -8,6 +8,7 @@ import TechTag from '../components/ui/TechTag/TechTag';
 import MediaGalleryBox from '../components/sections/MediaGalleryBox/MediaGalleryBox';
 import FullscreenViewer from '../components/ui/FullscreenViewer/FullscreenViewer';
 import styles from './PortfolioProjectDetailPage.module.css';
+import projectsFallback from '../data/projects.json';
 
 // ── Loading state ────────────────────────────────────────────
 function LoadingState() {
@@ -213,15 +214,15 @@ function ProjectDetail({ project, media }) {
 // ── Page ─────────────────────────────────────────────────────
 function PortfolioProjectDetailPage() {
   const { id } = useParams();
-  const [project, setProject]   = useState(null);
-  const [media, setMedia]       = useState([]);
-  const [loading, setLoading]   = useState(true);
+  const dummyProject = projectsFallback?.find(p => p.id === id);
+  const [project, setProject]   = useState(dummyProject || null);
+  const [media, setMedia]       = useState(dummyProject?.media || []);
+  const [loading, setLoading]   = useState(false);
   const [notFound, setNotFound] = useState(false);
   const [error, setError]       = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     setNotFound(false);
     setError(null);
 
@@ -242,8 +243,17 @@ function PortfolioProjectDetailPage() {
       })
       .catch(err => {
         if (!cancelled) {
-          if (err.status === 404) setNotFound(true);
-          else setError(err);
+          console.warn('[PortfolioProjectDetailPage] API error, using fallback:', err.message);
+          const dummyProject = projectsFallback?.find(p => p.id === id);
+          if (dummyProject) {
+            setProject(dummyProject);
+            setMedia(dummyProject.media || []);
+            setNotFound(false);
+            setError(null);
+          } else {
+            if (err.status === 404) setNotFound(true);
+            else setError(err);
+          }
         }
       })
       .finally(() => {

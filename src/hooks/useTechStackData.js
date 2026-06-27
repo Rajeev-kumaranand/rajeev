@@ -27,12 +27,11 @@ export const techStackFallback = aboutPageData.techStack.map(group => ({
  */
 function useTechStackData() {
   const [data, setData]       = useState(techStackFallback);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getTechStack()
       .then(result => {

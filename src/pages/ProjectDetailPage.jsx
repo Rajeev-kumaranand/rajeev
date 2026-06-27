@@ -6,6 +6,7 @@ import TechTag from '../components/ui/TechTag/TechTag';
 import MediaGalleryBox from '../components/sections/MediaGalleryBox/MediaGalleryBox';
 import FullscreenViewer from '../components/ui/FullscreenViewer/FullscreenViewer';
 import styles from './ProjectDetailPage.module.css';
+import workProjectsFallback from '../data/workProjects';
 
 // ── Normalise raw API row to camelCase shape ─────────────────
 function normalise(project) {
@@ -155,14 +156,14 @@ function ProjectDetail({ project }) {
 // ── Page ─────────────────────────────────────────────────────
 function ProjectDetailPage() {
   const { slug } = useParams();
-  const [project, setProject]   = useState(null);
-  const [loading, setLoading]   = useState(true);
+  const dummyProject = workProjectsFallback?.find(p => p.slug === slug);
+  const [project, setProject]   = useState(dummyProject ? normalise(dummyProject) : null);
+  const [loading, setLoading]   = useState(false);
   const [notFound, setNotFound] = useState(false);
   const [error, setError]       = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     setNotFound(false);
     setError(null);
 
@@ -176,8 +177,16 @@ function ProjectDetailPage() {
       })
       .catch(err => {
         if (!cancelled) {
-          if (err.status === 404) setNotFound(true);
-          else setError(err);
+          console.warn('[ProjectDetailPage] API error, using fallback:', err.message);
+          const dummyProject = workProjectsFallback?.find(p => p.slug === slug);
+          if (dummyProject) {
+            setProject(normalise(dummyProject));
+            setNotFound(false);
+            setError(null);
+          } else {
+            if (err.status === 404) setNotFound(true);
+            else setError(err);
+          }
         }
       })
       .finally(() => {
