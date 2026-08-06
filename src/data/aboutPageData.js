@@ -106,6 +106,7 @@ export const aboutPageData = {
       category: "Frontend",
       items: [
         { label: "React.js",      icon: Code2 },
+        { label: "Next.js",      icon: Code2 },
         { label: "JavaScript",    icon: Braces },
         { label: "HTML",          icon: Globe },
         { label: "CSS Modules",   icon: Layers },

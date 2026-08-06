@@ -5,12 +5,11 @@
   "email": "rajeevanand954649@gmail.com",
   "phone": "+91 8527213632",
   "github": "https://github.com/Rajeev-kumaranand",
-
   "bio": "Full Stack Developer with hands-on industry experience building scalable web applications using the MERN stack. Skilled in developing modern frontend applications using React.js and backend systems using Node.js, Express.js, MySQL, and MongoDB. Experienced in building production-level platforms including billing software systems, company websites, and admin dashboards.",
-
   "skills": {
     "frontend": [
       "React.js",
+      "Next.js",
       "JavaScript",
       "HTML",
       "Tailwind CSS",
@@ -48,27 +47,25 @@
       "System Design"
     ]
   },
-
   "experience": [
     {
       "company": "JKC Softwares LLP",
-      "role": "Full Stack Developer",
-      "type": "Internship + Probation",
-      "duration": "May 2025 - Dec 2025",
-      "description": "Worked across full-stack development lifecycle building production-level applications using MERN stack.",
+      "role": "Full Stack MERN Developer",
+      "type": "Full-time",
+      "duration": "May 2025 - Apr 2026",
+      "description": "Developed and maintained production-ready MERN applications, CMS platforms, and business solutions while working on billing software, e-commerce systems, and client websites from backend architecture to frontend deployment.",
       "highlights": [
-        "Developed scalable web applications using React.js, Node.js, Express.js, and MySQL",
-        "Built and redesigned company websites with modern UI and animations",
-        "Developed REST APIs with structured architecture (Routes, Controllers, Services)",
-        "Implemented JWT-based authentication and authorization",
-        "Worked on billing software system and e-commerce interfaces",
-        "Built admin dashboards with full CRUD operations",
-        "Applied SOLID principles and MVC architecture",
-        "Collaborated using Git and GitHub with code reviews"
+        "Developed RESTful APIs using Node.js, Express.js, MySQL, and MongoDB following MVC architecture and industry best practices",
+        "Built the complete e-commerce module for IndiaBills including backend APIs, React.js frontend, shopping flow, and API integration",
+        "Designed and developed dynamic CMS Admin Panels for managing products, orders, website content, SEO, media library, navigation, and customer inquiries",
+        "Implemented secure JWT authentication, role-based authorization (RBAC), and reusable backend architecture",
+        "Developed responsive React.js interfaces with GSAP and Framer Motion animations for premium user experiences",
+        "Built reusable React components and scalable frontend architecture for multiple production projects",
+        "Optimized application performance, cross-device responsiveness, and frontend-backend integration",
+        "Collaborated using Git & GitHub and deployed production applications on platforms including Vercel, Hostinger, and Render"
       ]
     }
   ],
-
   "education": [
     {
       "degree": "Diploma in Computer Engineering",
@@ -86,9 +83,7 @@
       "duration": "2022 - 2023"
     }
   ],
-
   "resume": "/assets/resume/resume.pdf",
-
   "hero": {
     "title": "I build scalable and modern web applications",
     "subtitle": "Turning ideas into seamless digital experiences",
